@@ -1144,10 +1144,6 @@ h2.event-title{
             <input type="radio" id="attNo" name="attending" value="No">
             <label for="attNo">Regretfully decline</label>
           </fieldset>
-          <div class="rsvp-field" id="guestsWrap">
-            <label for="rsvpGuests">Number of guests (including you)</label>
-            <input type="number" id="rsvpGuests" name="guests" min="1" max="5" value="1">
-          </div>
           <div class="rsvp-field">
             <label for="rsvpNote">Message (optional)</label>
             <textarea id="rsvpNote" name="note" rows="2"></textarea>
@@ -1308,7 +1304,7 @@ h2.event-title{
 <script>
 (function(){
   // PASTE your Google Apps Script Web App URL between the quotes (see setup steps).
-  var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxRATO_36Db7CGfEDAVfT3N9MPK9HDtHfrSMaXKpNdYswvngMPMLewz0-xWTxgawCWf-Q/exec";
+  var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxmhTCZouR2ZNG-1IKgZvnWlVXJdSupWU4rpegUpLZnkuWHvRsPw4MVFtSL_z2m21QQdg/exec";
 
   var form = document.getElementById("rsvpForm");
   if(!form) return;
@@ -1316,12 +1312,6 @@ h2.event-title{
   var btn = document.getElementById("rsvpSubmit");
   var thanks = document.getElementById("rsvpThanks");
   var thanksText = document.getElementById("rsvpThanksText");
-  var guestsWrap = document.getElementById("guestsWrap");
-
-  form.addEventListener("change", function(){
-    var no = document.getElementById("attNo").checked;
-    guestsWrap.style.display = no ? "none" : "";
-  });
 
   form.addEventListener("submit", function(e){
     e.preventDefault();
@@ -1340,7 +1330,6 @@ h2.event-title{
     data.append("email", email);
     data.append("phone", f.phone.value.trim());
     data.append("attending", attending);
-    data.append("guests", attending === "Yes" ? f.guests.value : "0");
     data.append("note", f.note.value.trim());
 
     btn.disabled = true; btn.textContent = "Sending…";
