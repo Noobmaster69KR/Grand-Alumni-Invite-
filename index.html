@@ -807,6 +807,68 @@ h2.event-title{
     transform:none !important;
   }
 }
+
+/* ===== RSVP ===== */
+.rsvp-btn{
+  display:inline-block;
+  margin:6px auto 0;
+  padding:11px 30px;
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--ivory);
+  background:var(--wine);
+  border:1px solid var(--gold);
+  border-radius:40px;
+  box-shadow:0 5px 14px rgba(77,18,29,.25);
+  transition:transform .28s var(--ease), box-shadow .28s var(--ease), background .28s var(--ease);
+}
+.rsvp-btn:hover{transform:translateY(-2px);background:var(--wine-soft);box-shadow:0 8px 18px rgba(77,18,29,.32)}
+#confirm{scroll-margin-top:20px}
+.rsvp-intro{font-family:var(--font-body);font-style:italic;font-size:17px;line-height:1.4;color:var(--wine-soft);max-width:380px;margin:4px auto 14px}
+.rsvp-form{max-width:400px;margin:0 auto;text-align:left;display:flex;flex-direction:column;gap:12px}
+.rsvp-field label,.rsvp-field legend{
+  display:block;font-family:var(--font-display);font-size:11.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:4px;padding:0;
+}
+.rsvp-field input[type=text],.rsvp-field input[type=email],.rsvp-field input[type=tel],
+.rsvp-field input[type=number],.rsvp-field textarea{
+  width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:18px;color:var(--wine);
+  background:rgba(255,255,255,.8);border:1px solid rgba(197,160,89,.6);border-radius:6px;
+  padding:9px 12px;outline:none;transition:border-color .2s, box-shadow .2s;
+}
+.rsvp-field textarea{resize:vertical;min-height:64px}
+.rsvp-field input:focus,.rsvp-field textarea:focus{border-color:var(--gold-accent);box-shadow:0 0 0 3px rgba(197,160,89,.25)}
+.rsvp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rsvp-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0;padding:0}
+.rsvp-choice input{position:absolute;opacity:0;pointer-events:none}
+.rsvp-choice label{
+  margin:0;text-align:center;cursor:pointer;padding:11px 8px;font-family:var(--font-body);
+  font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--wine);
+  background:rgba(255,255,255,.72);border:1px solid rgba(197,160,89,.58);border-radius:6px;
+  transition:background .25s, color .25s, transform .25s var(--ease);
+}
+.rsvp-choice input:checked + label{background:var(--wine);color:var(--ivory);border-color:var(--gold)}
+.rsvp-choice input:focus-visible + label{box-shadow:0 0 0 3px rgba(197,160,89,.4)}
+.rsvp-submit{
+  margin-top:4px;padding:13px;cursor:pointer;font-family:var(--font-display);font-size:13px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);background:var(--wine);
+  border:1px solid var(--gold);border-radius:40px;box-shadow:0 5px 14px rgba(77,18,29,.25);
+  transition:transform .28s var(--ease), background .28s var(--ease);
+}
+.rsvp-submit:hover{transform:translateY(-2px);background:var(--wine-soft)}
+.rsvp-submit[disabled]{opacity:.6;cursor:default;transform:none}
+.rsvp-msg{font-family:var(--font-body);font-size:16px;font-style:italic;text-align:center;min-height:20px;color:var(--wine-soft)}
+.rsvp-msg.err{color:#9b1c1c}
+.rsvp-thanks{display:none;max-width:400px;margin:6px auto 0;padding:22px 18px;background:rgba(255,255,255,.72);
+  border:1px solid rgba(197,160,89,.58);border-radius:6px}
+.rsvp-thanks .t1{font-family:var(--font-script);font-size:38px;color:var(--wine);line-height:1.1}
+.rsvp-thanks .t2{font-family:var(--font-body);font-size:18px;color:var(--wine-soft);margin-top:6px;line-height:1.4}
+.rsvp-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+@media (max-width:480px){.rsvp-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="lock">
@@ -1003,6 +1065,11 @@ h2.event-title{
         </div>
       </div>
 
+
+      <div class="reveal" style="--i:8; margin:4px 0 0;">
+        <a class="rsvp-btn" href="#confirm">Confirm Attendance</a>
+      </div>
+
       <!-- Subtle Thin Horizontal Gold Divider -->
       <div class="gold-divider reveal" style="--i:8" aria-hidden="true"></div>
 
@@ -1043,9 +1110,62 @@ h2.event-title{
         </div>
       </section>
 
+
+      <div class="gold-divider reveal" style="--i:12" aria-hidden="true"></div>
+
+      <!-- RSVP -->
+      <section id="confirm" class="reveal" style="--i:13" aria-label="Confirm your attendance">
+        <div class="section-label"><span class="floret" aria-hidden="true">❖</span> CONFIRM YOUR ATTENDANCE</div>
+        <p class="rsvp-intro">Please let us know if you can join us, so we can reserve your place.</p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="rsvp-field">
+            <label for="rsvpName">Full name</label>
+            <input type="text" id="rsvpName" name="name" autocomplete="name" required>
+          </div>
+          <div class="rsvp-row">
+            <div class="rsvp-field">
+              <label for="rsvpBatch">Batch / Year</label>
+              <input type="text" id="rsvpBatch" name="batch" placeholder="e.g. 2024" required>
+            </div>
+            <div class="rsvp-field">
+              <label for="rsvpPhone">Phone (optional)</label>
+              <input type="tel" id="rsvpPhone" name="phone" autocomplete="tel">
+            </div>
+          </div>
+          <div class="rsvp-field">
+            <label for="rsvpEmail">Email</label>
+            <input type="email" id="rsvpEmail" name="email" autocomplete="email" required>
+          </div>
+          <fieldset class="rsvp-field rsvp-choice" style="border:0;margin:0;padding:0;">
+            <legend style="grid-column:1/-1">Will you attend?</legend>
+            <input type="radio" id="attYes" name="attending" value="Yes" checked>
+            <label for="attYes">Joyfully accept</label>
+            <input type="radio" id="attNo" name="attending" value="No">
+            <label for="attNo">Regretfully decline</label>
+          </fieldset>
+          <div class="rsvp-field" id="guestsWrap">
+            <label for="rsvpGuests">Number of guests (including you)</label>
+            <input type="number" id="rsvpGuests" name="guests" min="1" max="5" value="1">
+          </div>
+          <div class="rsvp-field">
+            <label for="rsvpNote">Message (optional)</label>
+            <textarea id="rsvpNote" name="note" rows="2"></textarea>
+          </div>
+          <input class="rsvp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="rsvp-submit" id="rsvpSubmit" type="submit">Confirm Attendance</button>
+          <div class="rsvp-msg" id="rsvpMsg" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="rsvp-thanks" id="rsvpThanks" role="status">
+          <div class="t1">Thank you</div>
+          <div class="t2" id="rsvpThanksText">Your response has been received.</div>
+        </div>
+      </section>
+
       <!-- 11) Tiny Centered Heart Divider & Closing Note -->
-      <div class="heart-divider reveal" style="--i:12" aria-hidden="true"><span>♥</span></div>
-      <p class="closing-line reveal" style="--i:13">We look forward to welcoming you back to campus for a day of nostalgia, camaraderie, and lasting memories.</p>
+      <div class="heart-divider reveal" style="--i:14" aria-hidden="true"><span>♥</span></div>
+      <p class="closing-line reveal" style="--i:15">We look forward to welcoming you back to campus for a day of nostalgia, camaraderie, and lasting memories.</p>
     </article>
   </div>
 </main>
@@ -1182,6 +1302,61 @@ h2.event-title{
       window.requestAnimationFrame(updateBar);
     }
   }, { passive: true });
+})();
+</script>
+
+<script>
+(function(){
+  // PASTE your Google Apps Script Web App URL between the quotes (see setup steps).
+  var RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbxRATO_36Db7CGfEDAVfT3N9MPK9HDtHfrSMaXKpNdYswvngMPMLewz0-xWTxgawCWf-Q/exec";
+
+  var form = document.getElementById("rsvpForm");
+  if(!form) return;
+  var msg = document.getElementById("rsvpMsg");
+  var btn = document.getElementById("rsvpSubmit");
+  var thanks = document.getElementById("rsvpThanks");
+  var thanksText = document.getElementById("rsvpThanksText");
+  var guestsWrap = document.getElementById("guestsWrap");
+
+  form.addEventListener("change", function(){
+    var no = document.getElementById("attNo").checked;
+    guestsWrap.style.display = no ? "none" : "";
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    msg.className = "rsvp-msg"; msg.textContent = "";
+    var f = form.elements;
+    if(f.website.value){ return; }
+    var name = f.name.value.trim(), batch = f.batch.value.trim(), email = f.email.value.trim();
+    if(!name || !batch || !email){ msg.className="rsvp-msg err"; msg.textContent="Please fill in your name, batch and email."; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className="rsvp-msg err"; msg.textContent="Please enter a valid email address."; return; }
+    if(!RSVP_ENDPOINT){ msg.className="rsvp-msg err"; msg.textContent="Attendance confirmation is not open yet. Please check back soon."; return; }
+
+    var attending = f.attending.value;
+    var data = new URLSearchParams();
+    data.append("name", name);
+    data.append("batch", batch);
+    data.append("email", email);
+    data.append("phone", f.phone.value.trim());
+    data.append("attending", attending);
+    data.append("guests", attending === "Yes" ? f.guests.value : "0");
+    data.append("note", f.note.value.trim());
+
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch(RSVP_ENDPOINT, { method:"POST", mode:"no-cors", body:data })
+      .then(function(){
+        form.style.display = "none";
+        thanksText.textContent = attending === "Yes"
+          ? "We look forward to welcoming you on 23rd January 2027."
+          : "We are sorry you cannot make it, and hope to see you next time.";
+        thanks.style.display = "block";
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "Confirm Attendance";
+        msg.className = "rsvp-msg err"; msg.textContent = "Something went wrong. Please try again.";
+      });
+  });
 })();
 </script>
 </body>
